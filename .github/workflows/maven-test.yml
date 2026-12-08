@@ -55,6 +55,11 @@ jobs:
       - name: Set Maven settings.xml
         run: echo "${{ vars.MAVEN_CODE_ARTIFACT_SETTINGS }}" | base64 --decode > ~/.m2/settings.xml
 
+      - name: Cache Docker images (e.g. pulled by Testcontainers)
+        uses: ScribeMD/docker-cache@fb28c93772363301b8d0a6072ce850224b73f74e # 0.5.0
+        with:
+          key: docker-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
+
       - name: Maven test
         run: |
           mvn -B -U -fae clean install || { echo "Maven tests failed."; exit 1; }
