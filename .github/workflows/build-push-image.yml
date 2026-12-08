@@ -90,7 +90,7 @@ jobs:
 
       - name: AWS Credentials
         if: ${{ needs.metadata.outputs.registry == '917951871879.dkr.ecr.eu-west-1.amazonaws.com'}}
-        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: arn:aws:iam::917951871879:role/GitHubActionsBgOrg
           aws-region: eu-west-1
@@ -160,7 +160,7 @@ jobs:
 
       - name: AWS Credentials
         if: ${{ needs.metadata.outputs.registry == '917951871879.dkr.ecr.eu-west-1.amazonaws.com'}}
-        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: arn:aws:iam::917951871879:role/GitHubActionsBgOrg
           aws-region: eu-west-1
