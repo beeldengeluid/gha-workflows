@@ -2,6 +2,10 @@
 
 Shared workflows for the beeldengeluid GitHub organization.
 
+## Releasing
+
+The [Release Workflows](https://github.com/beeldengeluid/gha-workflows/actions/workflows/release-workflows.yml) workflow can be used to create releases. It can be started manually, but is also scheduled to run at the end of every day. Version numbers follow [Calender Versioning](https://calver.org/).
+
 ## Maven OpenShift deployments
 
 Two reusable workflows build a Maven project, build and push its Docker images to ECR with [Docker Bake](https://docs.docker.com/build/bake/), and update the image tags in [k8s-workloads](https://github.com/beeldengeluid/k8s-workloads).
@@ -120,6 +124,3 @@ project, give each a distinct `tagNameFormat` in the release plugin configuratio
 
 Both workflows pin the action to a commit SHA. After changing [`action.yml`](.github/actions/docker-bake-file/action.yml), commit it first, then update the `uses:` line in both workflows to that commit.
 
-## Releasing
-
-The [Release Workflows](https://github.com/beeldengeluid/gha-workflows/actions/workflows/release-workflows.yml) workflow can be used to create releases. It can be started manually, but is also scheduled to run at the end of every day. Version numbers follow [Calender Versioning](https://calver.org/).
