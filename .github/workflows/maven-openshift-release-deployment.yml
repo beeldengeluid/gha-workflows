@@ -94,7 +94,7 @@ jobs:
       - name: Find or create docker-bake.hcl
         if: steps.dockerfile.outputs.found == 'true'
         id: bake-file
-        uses: beeldengeluid/gha-workflows/.github/actions/docker-bake-file@a989d7d5c9312f8c874c375ecf10a3ffa50aecfb # docker-bake-file
+        uses: beeldengeluid/gha-workflows/.github/actions/docker-bake-file@486d0958571150d8c2fa63759c71f0d891164eb5 # docker-bake-file
         with:
           working-directory: ${{ inputs.maven-project-dir }}
 
